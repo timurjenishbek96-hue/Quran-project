@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quran Reader — суры</title>
+    <script>
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("theme-dark");
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Чтение Корана</h1>
+      <nav class="header-nav" aria-label="Основная навигация">
+        <a href="tima.html" aria-current="page">Главная</a>
+        <a href="profile.html">Профиль и настройки</a>
+        <a
+          href="https://quran.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Quran.com</a
+        >
+      </nav>
+    </header>
+
+    <main class="main-home">
+      <section class="search-section" aria-labelledby="search-heading">
+        <h2 id="search-heading">Поиск суры</h2>
+        <p class="search-hint">
+          Введите номер суры или часть названия (на русском).
+        </p>
+        <label class="visually-hidden" for="surahSearch">Поиск</label>
+        <input
+          type="search"
+          id="surahSearch"
+          name="surahSearch"
+          placeholder="Например: 2 или Бакара"
+          autocomplete="off"
+        />
+      </section>
+
+      <section class="surah-list-wrap" aria-labelledby="list-heading">
+        <h2 id="list-heading">Суры</h2>
+        <ol id="surahList" class="surah-numbered-list">
+          <li data-num="1" data-name="аль-фатиха фатиха">
+            <a href="surah-1.html"><span class="surah-num">1.</span> Аль-Фатиха</a>
+          </li>
+          <li data-num="2" data-name="аль-бакара бакара">
+            <a href="surah-2.html"><span class="surah-num">2.</span> Аль-Бакара</a>
+          </li>
+          <li data-num="3" data-name="аль-имран имран">
+            <a href="surah-3.html"><span class="surah-num">3.</span> Аль-Имран</a>
+          </li>
+          <li data-num="4" data-name="ан-ниса ниса">
+            <a href="surah-4.html"><span class="surah-num">4.</span> Ан-Ниса</a>
+          </li>
+          <li data-num="5" data-name="аль-маида маида">
+            <a href="surah-5.html"><span class="surah-num">5.</span> Аль-Маида</a>
+          </li>
+          <li data-num="6" data-name="аль-анам анам">
+            <a href="surah-6.html"><span class="surah-num">6.</span> Аль-Анам</a>
+          </li>
+          <li data-num="7" data-name="аль-аъраф аъраф">
+            <a href="surah-7.html"><span class="surah-num">7.</span> Аль-Аъраф</a>
+          </li>
+          
+          <li data-num="36" data-name="йа-син ясин йасин">
+            <a href="surah-36.html"><span class="surah-num">36.</span> Йа-Син</a>
+          </li>
+        </ol>
+        <p id="searchEmpty" class="search-empty hidden" role="status">
+          Ничего не найдено — попробуйте другой запрос.
+        </p>
+      </section>
+    </main>
+
+    <footer>Не сдавайся, иди вперёд</footer>
+  </body>
+</html>

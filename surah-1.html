@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Сура 1: Аль-Фатиха</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .surah-page { max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+      .surah-page .surah-intro { text-align: center; margin-bottom: 1.5rem; }
+      .surah-page .lead {
+        color: var(--text-main);
+        opacity: 0.9;
+        font-size: 0.95rem;
+        text-align: center;
+        max-width: 36rem;
+        margin: 0 auto 1rem;
+      }
+      .ayah {
+        margin-bottom: 1.25rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      }
+      html.theme-dark .ayah { border-bottom-color: rgba(255, 255, 255, 0.12); }
+      .ayah-ar {
+        font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+        line-height: 2.1;
+        margin: 0 0 0.5rem;
+      }
+      .ayah-ru { margin: 0; font-size: 1rem; line-height: 1.55; opacity: 0.95; }
+      .ayah-ru:not([hidden]) { display: block; }
+      .ayah-search-wrap {
+        max-width: 28rem;
+        margin: 0 auto 1.25rem;
+      }
+      .ayah-search-wrap input[type="search"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        font-size: 1rem;
+        background: var(--bg-input, #fff);
+        color: var(--text-main);
+      }
+      .ayah-search-wrap input:focus { outline: 2px solid #26549a; }
+      .ayah-search-hint {
+        font-size: 0.85rem;
+        opacity: 0.85;
+        margin: 0.35rem 0 0;
+        text-align: center;
+      }
+      .surah-actions {
+        position: sticky;
+        bottom: 0;
+        padding: 1rem 0;
+        margin-top: 1rem;
+        background: linear-gradient(transparent, var(--bg-page) 30%);
+      }
+      .surah-actions button {
+        max-width: 20rem;
+        margin: 0 auto;
+        display: block;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #26549a;
+        color: #fff;
+        box-sizing: border-box;
+      }
+      html.theme-dark .surah-actions button { background: #3d6dad; }
+      .surah-source {
+        font-size: 0.8rem;
+        opacity: 0.75;
+        margin-top: 1rem;
+        text-align: center;
+      }
+    </style>
+    <script>
+      if (localStorage.getItem("theme") === "dark")
+        document.documentElement.classList.add("theme-dark");
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="surah-intro">
+        <h1>Аль-Фатиха</h1>
+        <p class="lead">
+          Сура 1, семь аятов. Русский текст — перевод  
+          Поиск по номеру или слову; кнопка внизу показывает перевод.
+        </p>
+      </div>
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="tima.html">Главная</a>
+        <a href="profile.html">Профиль</a>
+      </nav>
+    </header>
+    <main class="surah-page">
+      <div class="ayah-search-wrap">
+        <label class="visually-hidden" for="ayahSearch">Поиск по аятам</label>
+        <input
+          type="search"
+          id="ayahSearch"
+          name="ayahSearch"
+          placeholder="Номер 1–7 или слово"
+          autocomplete="off"
+        />
+        <p class="ayah-search-hint">Только цифры — точный номер аята.</p>
+        <p id="ayahSearchEmpty" class="hidden" role="status">Ничего не найдено.</p>
+      </div>
+      <section class="ayah-list" aria-label="Текст аятов">
+        <article class="ayah" id="ayah-1">
+          <p class="ayah-ar" dir="rtl" lang="ar">1. بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+          <p class="ayah-ru" hidden lang="ru">Во имя Аллаха, Милостивого, Милосердного!</p>
+        </article>
+        <article class="ayah" id="ayah-2">
+          <p class="ayah-ar" dir="rtl" lang="ar">2. ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</p>
+          <p class="ayah-ru" hidden lang="ru">Хвала Аллаху, Господу миров,</p>
+        </article>
+        <article class="ayah" id="ayah-3">
+          <p class="ayah-ar" dir="rtl" lang="ar">3. ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+          <p class="ayah-ru" hidden lang="ru">Милостивому, Милосердному,</p>
+        </article>
+        <article class="ayah" id="ayah-4">
+          <p class="ayah-ar" dir="rtl" lang="ar">4. مَٰلِكِ يَوْمِ ٱلدِّينِ</p>
+          <p class="ayah-ru" hidden lang="ru">Властелину Дня воздаяния!</p>
+        </article>
+        <article class="ayah" id="ayah-5">
+          <p class="ayah-ar" dir="rtl" lang="ar">5. إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</p>
+          <p class="ayah-ru" hidden lang="ru">Тебе одному мы поклоняемся и Тебя одного молим о помощи.</p>
+        </article>
+        <article class="ayah" id="ayah-6">
+          <p class="ayah-ar" dir="rtl" lang="ar">6. ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ</p>
+          <p class="ayah-ru" hidden lang="ru">Веди нас прямым путем,</p>
+        </article>
+        <article class="ayah" id="ayah-7">
+          <p class="ayah-ar" dir="rtl" lang="ar">7. صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ</p>
+          <p class="ayah-ru" hidden lang="ru">путем тех, кого Ты облагодетельствовал, не тех, на кого пал гнев, и не заблудших.</p>
+        </article>
+      </section>
+      <div class="surah-actions">
+        <button type="button" id="toggleRu" aria-expanded="false">
+          Показать перевод (рус.)
+        </button>
+      </div>
+      <p style="text-align: center; margin-top: 1.5rem">
+        <a href="tima.html">← Назад к списку сур</a>
+      </p>
+    </main>
+    <footer>Не сдавайся, иди вперёд</footer>
+    <script src="script.js" defer></script>
+    <script>
+      (function () {
+        var btn = document.getElementById("toggleRu");
+        var translations = document.querySelectorAll(".ayah-ru");
+        if (!btn || !translations.length) return;
+        btn.addEventListener("click", function () {
+          var show = translations[0].hidden;
+          translations.forEach(function (p) {
+            p.hidden = !show;
+          });
+          btn.textContent = show
+            ? "Скрыть перевод"
+            : "Показать перевод (рус.)";
+          btn.setAttribute("aria-expanded", show ? "true" : "false");
+        });
+      })();
+    </script>
+  </body>
+</html>
